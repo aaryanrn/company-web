@@ -1,0 +1,26 @@
+:root {
+  /* Surfaces */
+  --surface-primary: #ffffff;
+  --surface-secondary: #f5f5f7;
+  --surface-dark-primary: #000000;
+  --surface-dark-elevated: #161617;
+
+  /* Typography */
+  --text-primary-light: #1d1d1f;
+  --text-secondary-light: #6e6e73;
+  --text-primary-dark: #f5f5f7;
+  --text-secondary-dark: #86868b;
+
+  /* Hairline Borders */
+  --border-hairline-light: rgba(0, 0, 0, 0.08);
+  --border-hairline-dark: rgba(255, 255, 255, 0.12);
+
+  /* Single Action Accent */
+  --accent-primary: #0066cc;
+  --accent-hover: #0077ed;
+
+  /* Radii & Motion */
+  --radius-card: 24px;
+  --radius-pill: 9999px;
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+}
