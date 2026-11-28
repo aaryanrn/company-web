@@ -22,16 +22,19 @@ export function SectionHeader({
   const reveal = getRevealProps(reducedMotion);
 
   const alignClasses = align === 'center' ? 'text-center mx-auto items-center' : 'text-left items-start';
-  const eyebrowColor = theme === 'dark' ? 'text-[#86868B]' : 'text-[#6E6E73]';
-  const headlineColor = theme === 'dark' ? 'text-[#F5F5F7]' : 'text-[#1D1D1F]';
-  const subheadlineColor = theme === 'dark' ? 'text-[#86868B]' : 'text-[#6E6E73]';
+  const eyebrowColor =
+    theme === 'dark' ? 'text-[var(--text-contrast-secondary)]' : 'text-[var(--accent-text)]';
+  const headlineColor =
+    theme === 'dark' ? 'text-[var(--text-contrast-primary)]' : 'text-[var(--text-primary)]';
+  const subheadlineColor =
+    theme === 'dark' ? 'text-[var(--text-contrast-secondary)]' : 'text-[var(--text-secondary)]';
 
   return (
     <motion.div
       {...reveal}
       className={`flex flex-col ${alignClasses} ${className}`.trim()}
     >
-      <p className={`text-[13px] font-medium tracking-[0.01em] ${eyebrowColor}`}>
+      <p className={`text-[12px] font-semibold uppercase tracking-[0.06em] ${eyebrowColor}`}>
         {eyebrow}
       </p>
       <h2

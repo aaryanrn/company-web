@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
+import { motion } from 'framer-motion';
 import { ChevronRight } from 'lucide-react';
+import { getSpatialTransition, useReducedMotion } from '../../hooks/useReducedMotion';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'text';
 export type ButtonSize = 'sm' | 'md' | 'lg';
@@ -28,21 +30,21 @@ export type ButtonProps = AnchorButtonProps | NativeButtonProps;
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'rounded-full bg-[#0066CC] text-white hover:bg-[#0077ED] active:scale-[0.99] font-medium transition-all duration-200',
+    'rounded-full bg-[var(--accent-primary)] text-[var(--on-accent)] hover:bg-[var(--accent-hover)] shadow-[var(--glass-specular),var(--shadow-card)] font-medium transition-colors duration-200',
   secondary:
-    'rounded-full bg-white text-[#1D1D1F] border border-[rgba(0,0,0,0.12)] hover:bg-[#F5F5F7] active:scale-[0.99] font-medium transition-all duration-200',
+    'spatial-elevated !rounded-full text-[var(--text-primary)] hover:bg-[var(--bg-hover)] font-medium transition-colors duration-200',
   text:
-    'text-[#0066CC] hover:text-[#0077ED] font-medium transition-colors duration-200 group',
+    'text-[var(--accent-text)] hover:opacity-85 font-medium transition-opacity duration-200 group',
 };
 
 const SIZE_CLASSES: Record<ButtonVariant, Record<ButtonSize, string>> = {
   primary: {
-    sm: 'h-8 px-4 text-[13px]',
+    sm: 'h-9 px-4 text-[13px]',
     md: 'h-11 px-6 text-[15px]',
     lg: 'h-12 px-7 text-[16px]',
   },
   secondary: {
-    sm: 'h-8 px-4 text-[13px]',
+    sm: 'h-9 px-4 text-[13px]',
     md: 'h-11 px-6 text-[15px]',
     lg: 'h-12 px-7 text-[16px]',
   },
@@ -61,15 +63,26 @@ export function Button(props: ButtonProps) {
     withChevron = false,
     className = '',
   } = props;
+  const reducedMotion = useReducedMotion();
+  const spatialTransition = getSpatialTransition(reducedMotion);
 
   const baseClasses = `inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[variant][size]} ${className}`.trim();
+
+  const motionInteractions =
+    reducedMotion || variant === 'text'
+      ? {}
+      : {
+          whileHover: { scale: 1.02 },
+          whileTap: { scale: 0.985 },
+          transition: spatialTransition,
+        };
 
   const content = (
     <>
       <span>{children}</span>
       {withChevron && (
         <ChevronRight
-          className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+          className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
           strokeWidth={1.5}
           aria-hidden="true"
         />
@@ -79,20 +92,26 @@ export function Button(props: ButtonProps) {
 
   if (typeof props.href === 'string') {
     return (
-      <a href={props.href} onClick={props.onClick} className={baseClasses}>
+      <motion.a
+        href={props.href}
+        onClick={props.onClick}
+        className={baseClasses}
+        {...motionInteractions}
+      >
         {content}
-      </a>
+      </motion.a>
     );
   }
 
   return (
-    <button
+    <motion.button
       type={props.type ?? 'button'}
       disabled={props.disabled}
       onClick={props.onClick}
       className={baseClasses}
+      {...motionInteractions}
     >
       {content}
-    </button>
+    </motion.button>
   );
 }

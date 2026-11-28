@@ -9,19 +9,21 @@ import { CaseStudies } from './sections/CaseStudies';
 import { EngagementModels } from './sections/EngagementModels';
 import { ContactSection } from './sections/ContactSection';
 import { siteContent } from './data/siteContent';
+import { useTheme } from './hooks/useTheme';
 
 export function App() {
   const [selectedInterest, setSelectedInterest] = useState<string>(
     siteContent.contact.interestOptions[0]
   );
+  const { theme, toggleTheme } = useTheme();
 
   const handleSelectInterest = (interestValue: string): void => {
     setSelectedInterest(interestValue);
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#1D1D1F]">
-      <Navbar />
+    <div className="min-h-screen bg-transparent text-[var(--text-primary)]">
+      <Navbar theme={theme} onToggleTheme={toggleTheme} />
       <main>
         <Hero />
         <Manifesto />

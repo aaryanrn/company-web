@@ -1,10 +1,10 @@
 export type CapabilityVisualKey =
+  | 'it-support'
   | 'ai-workflow'
   | 'custom-software'
-  | 'cloud-security'
-  | 'advisory-audit';
+  | 'cloud-security';
 
-export type WorkflowTabId = 'ai-workflow' | 'system-integration' | 'cloud-ops';
+export type WorkflowTabId = 'managed-it' | 'software-web' | 'ai-cloud';
 
 export interface NavLinkItem {
   label: string;
@@ -39,6 +39,12 @@ export interface ManifestoPrinciple {
   detail: string;
 }
 
+export interface MediaAsset {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
 export interface CapabilityItem {
   id: string;
   visualKey: CapabilityVisualKey;
@@ -46,9 +52,8 @@ export interface CapabilityItem {
   title: string;
   summary: string;
   span: 'wide' | 'narrow';
-  timeline: string;
+  image: MediaAsset;
   deliverables: readonly string[];
-  stack: readonly string[];
   outcomeNote: string;
 }
 
@@ -73,7 +78,6 @@ export interface ProcessPhase {
 export interface CaseStudyBreakdown {
   challenge: string;
   architecture: string;
-  stack: readonly string[];
   verification: readonly string[];
 }
 
@@ -84,6 +88,7 @@ export interface CaseStudyItem {
   metricCaption: string;
   title: string;
   summary: string;
+  image: MediaAsset;
   breakdown: CaseStudyBreakdown;
 }
 
@@ -122,18 +127,21 @@ export interface SiteContent {
     subheadline: string;
     primaryCta: { label: string; href: string };
     secondaryCta: { label: string; href: string };
+    backdropImage: MediaAsset;
     previewTitle: string;
     tabs: readonly HeroWorkflowTab[];
   };
   manifesto: {
     eyebrow: string;
     headline: string;
+    backdropImage: MediaAsset;
     principles: readonly ManifestoPrinciple[];
   };
   capabilities: {
     eyebrow: string;
     headline: string;
     subheadline: string;
+    footnote: string;
     items: readonly CapabilityItem[];
   };
   process: {
@@ -158,6 +166,7 @@ export interface SiteContent {
     eyebrow: string;
     headline: string;
     subheadline: string;
+    guaranteeNote: string;
     interestOptions: readonly string[];
   };
   footer: {
@@ -171,438 +180,465 @@ export const siteContent: SiteContent = {
     name: 'Vektor Systems',
     email: 'hello@vektorsystems.com',
     responseSla: 'Within 1 business day',
-    availability: 'Remote-first · North America & Europe hours',
+    availability: 'Remote-first · Direct engineer access',
     copyrightYear: '2026',
   },
   nav: {
     links: [
-      { label: 'Capabilities', href: '#capabilities' },
+      { label: 'Services', href: '#capabilities' },
       { label: 'Approach', href: '#approach' },
-      { label: 'Work', href: '#work' },
+      { label: 'Blueprints', href: '#solutions' },
       { label: 'Pricing', href: '#pricing' },
     ],
-    ctaLabel: 'Start a project',
+    ctaLabel: 'Start a request',
     ctaHref: '#contact',
   },
   hero: {
-    eyebrow: 'Engineering & Applied AI Studio',
-    headline: 'Technology that works quietly.',
+    eyebrow: 'Full-Spectrum IT, Software & Applied AI',
+    headline: 'Every IT service. One dependable team.',
     subheadline:
-      'End-to-end IT architecture, practical AI workflow integration, and custom software built for teams that measure results in hours saved and uptime.',
-    primaryCta: { label: 'Schedule a consultation', href: '#contact' },
-    secondaryCta: { label: 'Explore capabilities', href: '#capabilities' },
-    previewTitle: 'vektor-pipeline-inspector — production',
+      'From daily IT setup, troubleshooting, and cybersecurity to custom websites, software, and practical AI workflows—we handle any technical need under one roof.',
+    primaryCta: { label: 'Tell us what you need', href: '#contact' },
+    secondaryCta: { label: 'Explore all services', href: '#capabilities' },
+    backdropImage: {
+      src: 'https://images.unsplash.com/photo-1765202709666-ac9c49a4bcc5?auto=format&fit=crop&w=1200&q=80',
+      alt: 'Modern architectural building with clean geometric glass facade',
+    },
+    previewTitle: 'vektor-service-desk — architecture overview',
     tabs: [
       {
-        id: 'ai-workflow',
-        label: 'AI Workflow',
-        environment: 'pipeline://ops-triage-v2',
+        id: 'managed-it',
+        label: 'Managed IT',
+        environment: 'service://workspace-and-support',
         summary:
-          'Structured extraction and deterministic routing with human review only on low-confidence edge cases.',
+          'Complete day-to-day IT operations: domains, email, device setup, security hardening, and responsive support.',
         nodes: [
           {
-            id: 'ingest',
-            title: 'Document Ingest',
-            subtitle: 'PDF, EDI & email queue',
-            metricLabel: 'Parse',
-            metricValue: '120 ms',
+            id: 'onboarding',
+            title: 'Accounts & Devices',
+            subtitle: 'M365, Google & hardware',
+            metricLabel: 'Provision',
+            metricValue: 'Same day',
+          },
+          {
+            id: 'network',
+            title: 'Network & DNS',
+            subtitle: 'Domains, SSL & Wi-Fi',
+            metricLabel: 'Coverage',
+            metricValue: 'End-to-end',
+          },
+          {
+            id: 'security',
+            title: 'Access & Backups',
+            subtitle: 'MFA, SSO & recovery',
+            metricLabel: 'Policy',
+            metricValue: 'Zero-trust',
+          },
+          {
+            id: 'helpdesk',
+            title: 'Direct Support',
+            subtitle: 'Engineer-led resolution',
+            metricLabel: 'First reply',
+            metricValue: '< 1 day',
+          },
+        ],
+        metrics: [
+          { label: 'Vendor handoffs required', value: '0' },
+          { label: 'Account & data ownership', value: '100% yours' },
+          { label: 'Minimum task size', value: 'None' },
+        ],
+      },
+      {
+        id: 'software-web',
+        label: 'Software & Web',
+        environment: 'service://apps-and-integrations',
+        summary:
+          'Company websites, internal dashboards, client portals, and reliable connections between the tools you already pay for.',
+        nodes: [
+          {
+            id: 'spec',
+            title: 'Clear Scoping',
+            subtitle: 'Plain-English spec & UX',
+            metricLabel: 'Clarity',
+            metricValue: 'Fixed plan',
+          },
+          {
+            id: 'frontend',
+            title: 'Web & Portals',
+            subtitle: 'Fast, mobile-ready UI',
+            metricLabel: 'Responsive',
+            metricValue: 'All screens',
+          },
+          {
+            id: 'sync',
+            title: 'Tool Integration',
+            subtitle: 'CRM, billing & forms',
+            metricLabel: 'Manual copy',
+            metricValue: 'Eliminated',
+          },
+          {
+            id: 'hosting',
+            title: 'Deploy & Care',
+            subtitle: 'Monitoring & updates',
+            metricLabel: 'Codebase',
+            metricValue: 'Client-owned',
+          },
+        ],
+        metrics: [
+          { label: 'Demo cadence', value: 'Weekly' },
+          { label: 'Lock-in contracts', value: 'None' },
+          { label: 'Documentation', value: 'Included' },
+        ],
+      },
+      {
+        id: 'ai-cloud',
+        label: 'AI & Cloud',
+        environment: 'service://ai-and-cloud-ops',
+        summary:
+          'Practical AI workflows and cloud infrastructure designed to remove repetitive manual work without risking data privacy.',
+        nodes: [
+          {
+            id: 'audit',
+            title: 'Workflow Audit',
+            subtitle: 'Spot repetitive bottlenecks',
+            metricLabel: 'Focus',
+            metricValue: 'High ROI',
           },
           {
             id: 'extract',
-            title: 'Schema Extract',
-            subtitle: 'Typed JSON validation',
-            metricLabel: 'Confidence',
-            metricValue: '98.4%',
+            title: 'AI Processing',
+            subtitle: 'Docs, search & routing',
+            metricLabel: 'Validation',
+            metricValue: 'Schema-checked',
           },
           {
-            id: 'policy',
-            title: 'Policy Gate',
-            subtitle: 'Deterministic rules check',
-            metricLabel: 'Escalation',
-            metricValue: '3.1%',
+            id: 'review',
+            title: 'Human Approval',
+            subtitle: 'Safe exception handling',
+            metricLabel: 'Control',
+            metricValue: 'Always on',
           },
           {
-            id: 'erp',
-            title: 'ERP Commit',
-            subtitle: 'Idempotent ledger write',
-            metricLabel: 'Sync',
-            metricValue: '42 ms',
+            id: 'cloud',
+            title: 'Private Cloud',
+            subtitle: 'AWS, GCP or Azure setup',
+            metricLabel: 'Hosting',
+            metricValue: 'Your account',
           },
         ],
         metrics: [
-          { label: 'End-to-end latency', value: '410 ms' },
-          { label: 'Auto-resolved volume', value: '96.9%' },
-          { label: 'Audit trail coverage', value: '100%' },
-        ],
-      },
-      {
-        id: 'system-integration',
-        label: 'System Integration',
-        environment: 'mesh://core-sync-bus',
-        summary:
-          'Event-driven synchronization connecting legacy ERPs, billing ledgers, and internal operations portals.',
-        nodes: [
-          {
-            id: 'webhook',
-            title: 'Source Events',
-            subtitle: 'ERP & CRM change feed',
-            metricLabel: 'Throughput',
-            metricValue: '1.8k/m',
-          },
-          {
-            id: 'queue',
-            title: 'Durable Queue',
-            subtitle: 'Dead-letter replay',
-            metricLabel: 'Backlog',
-            metricValue: '0',
-          },
-          {
-            id: 'transform',
-            title: 'Contract Map',
-            subtitle: 'Versioned transforms',
-            metricLabel: 'Schema err',
-            metricValue: '0.00%',
-          },
-          {
-            id: 'portal',
-            title: 'Ops Portal',
-            subtitle: 'Unified operator view',
-            metricLabel: 'Freshness',
-            metricValue: '1.1 s',
-          },
-        ],
-        metrics: [
-          { label: 'Median delivery', value: '185 ms' },
-          { label: 'Failed writes (30d)', value: '0' },
-          { label: 'Connected systems', value: '14' },
-        ],
-      },
-      {
-        id: 'cloud-ops',
-        label: 'Cloud Ops',
-        environment: 'infra://prod-us-east',
-        summary:
-          'Infrastructure as code, zero-trust service boundaries, and continuous telemetry owned inside your cloud account.',
-        nodes: [
-          {
-            id: 'edge',
-            title: 'Zero-Trust Edge',
-            subtitle: 'mTLS & SSO gateway',
-            metricLabel: 'Auth check',
-            metricValue: '14 ms',
-          },
-          {
-            id: 'compute',
-            title: 'Container Pool',
-            subtitle: 'Autoscale worker nodes',
-            metricLabel: 'CPU util',
-            metricValue: '38%',
-          },
-          {
-            id: 'data',
-            title: 'Primary Store',
-            subtitle: 'Multi-AZ Postgres + PITR',
-            metricLabel: 'Repl lag',
-            metricValue: '8 ms',
-          },
-          {
-            id: 'telemetry',
-            title: 'Observability',
-            subtitle: 'Traces & SLO alerts',
-            metricLabel: 'Uptime',
-            metricValue: '99.98%',
-          },
-        ],
-        metrics: [
-          { label: 'Rolling deploy time', value: '2m 15s' },
-          { label: 'Monthly availability', value: '99.98%' },
-          { label: 'Recovery point', value: '< 30 s' },
+          { label: 'Data privacy boundary', value: 'Private' },
+          { label: 'Fallback safeguards', value: 'Built-in' },
+          { label: 'Target scope', value: 'Measurable' },
         ],
       },
     ],
   },
   manifesto: {
-    eyebrow: 'Operating Principles',
-    headline: 'Discipline before automation.',
+    eyebrow: 'Why Work With Us',
+    headline: 'Direct engineering. Zero layers.',
+    backdropImage: {
+      src: 'https://images.unsplash.com/photo-1780901852598-7fbff4ca4979?auto=format&fit=crop&w=1200&q=80',
+      alt: 'Architectural concrete and glass geometric facade',
+    },
     principles: [
       {
         index: '01',
-        statement: 'Audit before automating.',
+        statement: 'Talk directly to the builder.',
         detail:
-          'Automation compounds what already exists. We trace bottlenecks, exception rates, and source data quality before writing a single workflow.',
+          'No sales scripts or account-manager relays. The person scoping your IT issue, website, or AI workflow is the engineer building and supporting it.',
       },
       {
         index: '02',
-        statement: 'Own your infrastructure.',
+        statement: 'No IT request is too small—or too broad.',
         detail:
-          'No black-box SaaS dependencies. Every model router, schema migration, and deployment script runs in your cloud under your version control.',
+          'Whether you need business email configured, laptops secured, a company website launched, or custom AI automation, one team handles it end to end.',
       },
       {
         index: '03',
-        statement: 'Measure real hours saved.',
+        statement: 'You own every account and line of code.',
         detail:
-          'We evaluate systems by cycle-time reduction, error elimination, and engineering hours returned to your team—never vanity metrics.',
+          'Your domains, cloud servers, repositories, and credentials stay registered in your name. You stay with us because the work holds up—never lock-in.',
       },
     ],
   },
   capabilities: {
-    eyebrow: 'Capabilities',
-    headline: 'Four practices. One engineering standard.',
+    eyebrow: 'Services',
+    headline: 'Whatever IT problem you have, we handle it.',
     subheadline:
-      'From internal AI workflows to foundational cloud architecture, each engagement is scoped to ship cleanly and hold up under production load.',
+      'Most small businesses and founders end up juggling separate freelancers for IT support, web development, cloud hosting, and automation. We bring every IT discipline together.',
+    footnote:
+      'Need something specific like DNS cleanup, data migration, office Wi-Fi planning, or fixing a broken script? Reach out—we take on custom and one-off IT tasks too.',
     items: [
+      {
+        id: 'it-support',
+        visualKey: 'it-support',
+        eyebrow: '01 · Daily IT & Operations',
+        title: 'Managed IT, Devices & Support',
+        summary:
+          'Reliable day-to-day IT setup and troubleshooting for teams and individuals—email, domains, onboarding, software licensing, and hardware guidance.',
+        span: 'wide',
+        image: {
+          src: 'https://images.unsplash.com/photo-1787425801054-e4c9105248a8?auto=format&fit=crop&w=1200&q=80',
+          alt: 'Minimalist geometric concrete grid and recessed architectural windows',
+        },
+        deliverables: [
+          'Google Workspace & Microsoft 365 setup, migrations, and email deliverability (SPF/DKIM/DMARC)',
+          'New-hire device provisioning, password managers, and clean offboarding checklists',
+          'Domain, DNS, SSL, and office/remote networking troubleshooting',
+          'Responsive IT troubleshooting without ticket queues or scripted runarounds',
+        ],
+        outcomeNote:
+          'Designed so founders and operators stop spending evenings fixing broken logins, email issues, or tool permissions.',
+      },
       {
         id: 'ai-workflow',
         visualKey: 'ai-workflow',
-        eyebrow: '01 · Applied AI',
-        title: 'AI Workflow Integration',
+        eyebrow: '02 · Applied Automation',
+        title: 'AI Workflows & Process Automation',
         summary:
-          'Custom document extraction, private knowledge retrieval, and deterministic tool-calling pipelines embedded into your existing stack.',
-        span: 'wide',
-        timeline: '4–8 weeks to production',
+          'Practical AI integrations that save real hours—document reading, internal Q&A over company files, and automated routing with human sign-off.',
+        span: 'narrow',
+        image: {
+          src: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80',
+          alt: 'Precision macro photography of dark silicon circuit hardware',
+        },
         deliverables: [
-          'Workflow evaluation dataset and accuracy benchmarks before launch',
-          'Schema-enforced extraction and routing services with confidence thresholds',
-          'Internal semantic search across SOPs, tickets, and engineering docs',
-          'Human-in-the-loop review queue for low-confidence exceptions',
+          'Automated extraction from invoices, PDFs, forms, and customer emails into your tools',
+          'Private internal search across company SOPs, PDFs, and help documentation',
+          'Drafting and triage assistants for support inboxes and intake queues',
+          'Safe fallback rules and human approval steps so automation never acts blindly',
         ],
-        stack: ['Python', 'TypeScript', 'PostgreSQL + pgvector', 'Temporal', 'Structured LLM APIs'],
         outcomeNote:
-          'Designed with strict fallback logic so model latency or provider outages never halt core operations.',
+          'We only automate workflows where AI measurably reduces manual effort—never hype features nobody uses.',
       },
       {
         id: 'custom-software',
         visualKey: 'custom-software',
-        eyebrow: '02 · Product & Internal Systems',
-        title: 'Custom Software & Web Engineering',
+        eyebrow: '03 · Build & Connect',
+        title: 'Websites, Portals & Custom Software',
         summary:
-          'Fast internal operations consoles, customer portals, and strongly typed APIs built to replace fragile spreadsheets.',
+          'Clean company websites, customer portals, internal admin tools, and reliable automations connecting the apps your business runs on.',
         span: 'narrow',
-        timeline: '6–12 weeks per release milestone',
+        image: {
+          src: 'https://images.unsplash.com/photo-1777013371762-65622f73fe95?auto=format&fit=crop&w=1200&q=80',
+          alt: 'Symmetrical steel beams and architectural glass framework',
+        },
         deliverables: [
-          'Role-based internal operations dashboards and approval workflows',
-          'Customer-facing portals with SSO and granular audit logging',
-          'Idempotent REST and webhook integrations across ERP, CRM, and billing',
-          'Automated integration test suite and CI/CD release pipeline',
+          'Fast, modern, mobile-ready company websites and landing pages',
+          'Custom internal dashboards and approval tools replacing messy spreadsheets',
+          'Client portals, booking flows, and intake forms integrated with your CRM or billing',
+          'API integrations and webhook bridges syncing data cleanly across tools',
         ],
-        stack: ['React', 'TypeScript', 'Node.js', 'Go', 'PostgreSQL'],
         outcomeNote:
-          'Clean modular codebases your internal engineers can read, extend, and maintain from day one.',
+          'Built cleanly with straightforward code and full documentation so any future developer can step right in.',
       },
       {
         id: 'cloud-security',
         visualKey: 'cloud-security',
-        eyebrow: '03 · Infrastructure',
-        title: 'Cloud, Data & Security',
+        eyebrow: '04 · Protect & Advise',
+        title: 'Cloud, Cybersecurity & Technical Advisory',
         summary:
-          'Zero-trust network boundaries, declarative infrastructure, and resilient data pipelines engineered for predictable scaling.',
-        span: 'narrow',
-        timeline: '3–8 weeks',
-        deliverables: [
-          'Terraform infrastructure-as-code repositories with isolated environments',
-          'Zero-trust private networking, secrets management, and IAM least-privilege',
-          'Multi-AZ database migrations with verified point-in-time recovery drills',
-          'OpenTelemetry tracing, SLO dashboards, and actionable paging rules',
-        ],
-        stack: ['AWS / GCP', 'Terraform', 'Docker', 'PostgreSQL', 'OpenTelemetry'],
-        outcomeNote:
-          'Every environment is reproducible from code, eliminating undocumented server configuration drift.',
-      },
-      {
-        id: 'advisory-audit',
-        visualKey: 'advisory-audit',
-        eyebrow: '04 · Technical Leadership',
-        title: 'Technical Advisory & Audits',
-        summary:
-          'Objective architecture reviews, build-vs-buy evaluations, and AI readiness audits grounded in unit economics.',
+          'Practical security hardening, cloud hosting setup, automated backups, and honest second opinions before you buy software or hire vendors.',
         span: 'wide',
-        timeline: '2 weeks fixed scope',
+        image: {
+          src: 'https://images.unsplash.com/photo-1506399558188-acca6f8cbf41?auto=format&fit=crop&w=1200&q=80',
+          alt: 'Minimalist data center corridor with clean server racks',
+        },
         deliverables: [
-          'Written architecture assessment covering reliability, latency, and security gaps',
-          'Build-vs-buy cost model comparing custom engineering against off-the-shelf vendors',
-          'Prioritized 90-day remediation and automation roadmap',
-          'Executive briefing with founders, CTO, and operations leads',
+          'Cloud setup, cleanup, and cost-controlled migrations (AWS, Google Cloud, Azure, Vercel)',
+          'Two-factor authentication, role-based access control, and encrypted backup verification',
+          'Security posture checkups covering domains, endpoints, and third-party app permissions',
+          'Unbiased build-vs-buy advice and vendor evaluation before signing annual contracts',
         ],
-        stack: ['Architecture RFCs', 'Cloud Spend Telemetry', 'Security Posture Review', 'Vendor Matrix'],
         outcomeNote:
-          'Clear recommendations you can execute with our team or hand directly to your existing engineers.',
+          'Clear, plain-English recommendations tailored to your budget and stage—no unnecessary enterprise bloat.',
       },
     ],
   },
   process: {
     eyebrow: 'Approach',
-    headline: 'How we deliver.',
+    headline: 'How we work with you.',
     subheadline:
-      'A structured four-stage engineering cadence that eliminates surprises between discovery and production handover.',
+      'Whether it is a two-day IT fix or a multi-week software build, every request follows a clear, transparent path.',
     phases: [
       {
         number: '01',
-        shortTitle: 'Audit',
-        title: 'Operational Audit & Bottleneck Mapping',
-        duration: 'Week 1–2',
+        shortTitle: 'Listen & Audit',
+        title: 'Understand the Problem & Current Setup',
+        duration: 'Day 1–3',
         summary:
-          'We shadow operators, inspect existing schemas and logs, and quantify where manual work or brittle scripts actually cost time.',
+          'You show us what is broken, manual, or missing. We inspect your existing accounts, workflows, or codebase and pinpoint the simplest fix.',
         inputs: [
-          'Current system diagrams & repository access',
-          'Sample operational payloads & exception logs',
-          '30-minute operator interviews per workflow',
+          'A short call or written outline of your IT need',
+          'Read-only walkthrough of your tools, domain, or codebase',
+          'Any budget or deadline constraints',
         ],
         outputs: [
-          'Measured baseline (cycle time, error rate, cost)',
-          'Data readiness and security boundary checklist',
-          'Ranked automation & architecture opportunities',
+          'Plain-English diagnosis of what is actually happening',
+          'Clear options (quick fix vs. proper long-term build)',
+          'Honest recommendation if an off-the-shelf tool is cheaper',
         ],
-        blueprintTitle: 'Phase 01 Artifact — Baseline Telemetry Matrix',
+        blueprintTitle: 'Step 01 Deliverable — Plain-English Assessment',
         blueprintNodes: [
-          { label: 'Workflow Trace', spec: 'Map every manual handoff & API call' },
-          { label: 'Failure Taxonomy', spec: 'Classify top 5 exception causes' },
-          { label: 'ROI Threshold', spec: 'Confirm >4x engineering payback' },
+          { label: 'Discovery', spec: 'Review current tools, pain points & access' },
+          { label: 'Root Cause', spec: 'Separate symptoms from underlying gaps' },
+          { label: 'Clear Options', spec: 'Present scope, cost & timeline upfront' },
         ],
-        exitCriteria: 'Signed-off scope with quantified target metrics before build begins.',
+        exitCriteria: 'You approve the exact scope and price before any work starts.',
       },
       {
         number: '02',
-        shortTitle: 'Architect',
-        title: 'System Blueprint & Data Contracts',
-        duration: 'Week 2–3',
+        shortTitle: 'Blueprint',
+        title: 'Agree on Scope, Access & Safeguards',
+        duration: 'Before Build',
         summary:
-          'We lock down API schemas, security boundaries, fallback paths, and evaluation harnesses before writing production feature code.',
+          'We outline every system we will touch, set up least-privilege access inside your accounts, and verify backups before making changes.',
         inputs: [
-          'Approved Phase 01 baseline and target KPIs',
-          'Identity provider & compliance constraints',
-          'Target cloud account & deployment policy',
+          'Approved scope and fixed or milestone quote',
+          'Dedicated admin/developer access in your accounts',
+          'Confirmation of key stakeholders',
         ],
         outputs: [
-          'Architecture Decision Records (ADRs) & sequence diagrams',
-          'Versioned JSON / SQL schemas and API contracts',
-          'Golden evaluation dataset for AI accuracy verification',
+          'Checklist of deliverables and acceptance criteria',
+          'Verified backup snapshot prior to system changes',
+          'Security & privacy boundaries documented',
         ],
-        blueprintTitle: 'Phase 02 Artifact — Reference Architecture Spec',
+        blueprintTitle: 'Step 02 Deliverable — Safe Execution Plan',
         blueprintNodes: [
-          { label: 'Data Contracts', spec: 'Strict TypeScript & Zod / Pydantic types' },
-          { label: 'Failure Isolation', spec: 'Idempotent retries + human fallback' },
-          { label: 'Infra Blueprint', spec: 'Terraform modules & least-privilege IAM' },
+          { label: 'Own Accounts', spec: 'Everything stays under your billing & login' },
+          { label: 'Backup First', spec: 'Snapshot data & DNS before touching prod' },
+          { label: 'Milestones', spec: 'Clear checkpoints with zero guesswork' },
         ],
-        exitCriteria: 'Architecture RFC reviewed and approved by your technical stakeholders.',
+        exitCriteria: 'Clear plan, verified backups, and clean access confirmed.',
       },
       {
         number: '03',
-        shortTitle: 'Build & Integrate',
-        title: 'Iterative Shipping & Shadow Validation',
-        duration: 'Week 4–9',
+        shortTitle: 'Build & Fix',
+        title: 'Hands-On Execution & Weekly Demos',
+        duration: 'Delivery',
         summary:
-          'We build in weekly vertical slices, running new pipelines in shadow mode against live traffic to verify accuracy before cutover.',
+          'We configure, build, integrate, and test in clean increments—sharing working previews early so you never wait weeks to see progress.',
         inputs: [
-          'Staging credentials & anonymized production samples',
-          'Weekly 30-minute engineering sync & demo',
-          'Automated CI evaluation gates',
+          'Sample files, brand copy, or test accounts',
+          'Quick feedback on staging previews',
+          'Edge-case checks with your team',
         ],
         outputs: [
-          'Tested services deployed into your staging & prod accounts',
-          'Shadow-mode accuracy vs. human baseline report',
-          'Real-time latency, cost, and error telemetry',
+          'Tested configurations, code, or AI pipelines in staging',
+          'Mobile, security, and error-handling verification',
+          'Short async video or live walkthrough of each update',
         ],
-        blueprintTitle: 'Phase 03 Artifact — Shadow-Mode Verification Gate',
+        blueprintTitle: 'Step 03 Deliverable — Verified Working System',
         blueprintNodes: [
-          { label: 'Vertical Slices', spec: 'Weekly deployable milestones in staging' },
-          { label: 'Shadow Compare', spec: 'Automated diff vs. operator baseline' },
-          { label: 'Load & Fault Test', spec: 'Verify graceful degradation under timeouts' },
+          { label: 'Iterative Work', spec: 'Visible progress every few days' },
+          { label: 'Edge Testing', spec: 'Verify failures, permissions & mobile views' },
+          { label: 'Your Review', spec: 'Sign off in staging before going live' },
         ],
-        exitCriteria: 'Shadow accuracy and latency pass agreed thresholds across 7 consecutive days.',
+        exitCriteria: 'Everything works reliably in staging and passes your review.',
       },
       {
         number: '04',
-        shortTitle: 'Handover & Scale',
-        title: 'Documentation, Runbooks & Enablement',
-        duration: 'Final Week',
+        shortTitle: 'Handover',
+        title: 'Clean Launch, Documentation & Care',
+        duration: 'Go-Live',
         summary:
-          'We transfer full ownership—runbooks, alerting playbooks, and architecture walkthroughs—so your team runs the system confidently.',
+          'We launch smoothly, hand over clear documentation and credentials, and remain available for one-off follow-ups or ongoing IT support.',
         inputs: [
-          'Production cutover checklist',
-          'On-call & escalation roster',
-          'Internal engineering team onboarding session',
+          'Go-live timing window',
+          'List of team members needing access or training',
+          'Preference for one-off handover vs. ongoing care',
         ],
         outputs: [
-          'Complete system runbooks & incident playbooks',
-          'Recorded architecture walkthroughs & repo docs',
-          'Optional 30-day post-launch hypercare or retainer transition',
+          'Simple how-to guides and credential inventory',
+          'Source code, DNS, and cloud access transferred cleanly',
+          'Optional ongoing support retainer or on-demand help',
         ],
-        blueprintTitle: 'Phase 04 Artifact — Production Ownership Package',
+        blueprintTitle: 'Step 04 Deliverable — Full Ownership Package',
         blueprintNodes: [
-          { label: 'Runbooks', spec: 'Step-by-step recovery & rollback procedures' },
-          { label: 'SLO Alerts', spec: 'Actionable thresholds with zero alert noise' },
-          { label: 'Team Handover', spec: 'Live pairing with your internal engineers' },
+          { label: 'Smooth Cutover', spec: 'Zero-surprise launch with rollback ready' },
+          { label: 'Clear Docs', spec: 'Written guides anyone on your team can follow' },
+          { label: 'Ongoing Option', spec: 'Stay on call only if and when you want' },
         ],
-        exitCriteria: 'Your team can deploy, monitor, and roll back independently.',
+        exitCriteria: 'Your system is live, documented, and 100% under your control.',
       },
     ],
   },
   caseStudies: {
-    eyebrow: 'Selected Impact',
-    headline: 'Measured in production.',
+    eyebrow: 'Solution Blueprints',
+    headline: 'Honest readiness. Built to solve real problems.',
     subheadline:
-      'Representative engagements across logistics, healthcare operations, and financial infrastructure.',
+      'We are just getting started and do not fabricate client logos or invented case studies. Instead, inspect the exact solution blueprints we are ready to deploy for our founding clients.',
     items: [
       {
-        id: 'logistics-triage',
-        sector: 'Regional Logistics · 420 Employees',
-        metric: '64%',
-        metricCaption: 'faster freight document triage',
-        title: 'Automated customs & bill-of-lading intake.',
+        id: 'blueprint-it-foundation',
+        sector: 'Blueprint 01 · Startups & Growing Teams',
+        metric: 'Day-One',
+        metricCaption: 'clean IT foundation',
+        title: 'Business IT, Email, Security & Device Setup.',
         summary:
-          'Replaced manual PDF data entry across 18,000 monthly shipments with a schema-validated extraction pipeline and exception queue. Dispatchers now review only flagged discrepancies.',
+          'Ideal when business tools feel duct-taped together—personal Gmail accounts, inconsistent file sharing, weak passwords, and no reliable backups.',
+        image: {
+          src: 'https://images.unsplash.com/photo-1787425801054-e4c9105248a8?auto=format&fit=crop&w=1000&q=80',
+          alt: 'Structured architectural facade representing clean IT foundations',
+        },
         breakdown: {
           challenge:
-            'Operations coordinators spent 3.5 hours daily re-keying inconsistent carrier PDFs and commercial invoices into a legacy TMS, causing late dispatch penalties.',
+            'New and growing teams often lose hours to deliverability issues, messy permissions, lost files when someone leaves, and zero visibility into who has access to what.',
           architecture:
-            'Built an event-driven ingestion worker that classifies incoming attachments, extracts structured line items with confidence scoring, cross-checks HS codes against Postgres reference tables, and routes <95% confidence fields to a keyboard-first review UI.',
-          stack: ['Python', 'FastAPI', 'PostgreSQL', 'Temporal', 'React', 'AWS S3 / SQS'],
+            'We set up or clean up Google Workspace or Microsoft 365, lock down domain DNS (SPF, DKIM, DMARC), standardize password management and MFA, organize shared drives with role-based permissions, and enable automated backups.',
           verification: [
-            '64% reduction in median document-to-dispatch cycle time',
-            '99.1% field-level accuracy verified against 2,000 historical audits',
-            'Zero unlogged writes via idempotent TMS ledger transactions',
+            'Company emails land in inboxes rather than spam folders',
+            'Clear 15-minute onboarding and offboarding checklist for every hire',
+            'Every critical account protected with MFA and verified backups',
           ],
         },
       },
       {
-        id: 'clinic-scheduling',
-        sector: 'Outpatient Healthcare · 11 Clinics',
-        metric: '14 hrs/wk',
-        metricCaption: 'returned per care coordinator',
-        title: 'Referral intake & scheduling automation.',
+        id: 'blueprint-web-integration',
+        sector: 'Blueprint 02 · Any Business or Founder',
+        metric: 'All-in-One',
+        metricCaption: 'website & connected tools',
+        title: 'Custom Website, Client Portal & App Sync.',
         summary:
-          'Unified fragmented fax, EHR inbox, and payer-eligibility checks into a single clinical triage workflow. Patient intake wait times dropped while preserving strict human sign-off.',
+          'Replace slow templates and manual copy-pasting between website forms, spreadsheets, CRMs, and invoicing tools with one cohesive setup.',
+        image: {
+          src: 'https://images.unsplash.com/photo-1777013371762-65622f73fe95?auto=format&fit=crop&w=1000&q=80',
+          alt: 'Precision steel and glass structural geometry',
+        },
         breakdown: {
           challenge:
-            'Coordinators switched across four disconnected portals to verify referral completeness and insurance eligibility before booking specialist appointments.',
+            'Leads arrive in one inbox, get manually typed into a spreadsheet, then re-entered into billing or project tools—creating slow follow-ups and avoidable errors.',
           architecture:
-            'Deployed a private VPC intake service that structures referral packets, queries payer eligibility APIs asynchronously, and surfaces pre-populated booking drafts inside an audited internal console.',
-          stack: ['TypeScript', 'Node.js', 'React', 'PostgreSQL', 'Private VPC / mTLS'],
+            'We design and build a fast custom website or internal portal paired with clean API integrations so incoming inquiries, bookings, customer records, and invoices sync automatically.',
           verification: [
-            '14 hours per week saved per coordinator across 11 clinic sites',
-            'Zero PHI stored outside the client-owned encrypted VPC boundary',
-            '41% fewer incomplete-referral reschedules within 60 days',
+            'Fast, accessible site that works cleanly on desktop and mobile',
+            'Zero manual re-typing between contact forms, CRM, and billing',
+            'Full source code and hosting registered directly in your account',
           ],
         },
       },
       {
-        id: 'fintech-cloud',
-        sector: 'B2B Treasury Platform · Series B',
-        metric: '99.98%',
-        metricCaption: 'sustained API availability',
-        title: 'Zero-downtime cloud & ledger modernization.',
+        id: 'blueprint-ai-automation',
+        sector: 'Blueprint 03 · Operations & Admin Relief',
+        metric: 'Practical',
+        metricCaption: 'human-checked AI workflows',
+        title: 'Document Triage, Knowledge Search & Ops Automation.',
         summary:
-          'Consolidated fragile single-region scripts into declarative multi-AZ infrastructure with automated failover and end-to-end tracing. Cut cloud spend by 28% in the process.',
+          'Eliminate hours spent reading PDFs, answering repeat internal questions, or sorting inbound requests—using private, verifiable AI pipelines.',
+        image: {
+          src: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80',
+          alt: 'Macro silicon hardware circuitry',
+        },
         breakdown: {
           challenge:
-            'Rapid customer growth exposed database connection exhaustion, manual deployment regressions, and blind spots during settlement peaks.',
+            'Teams spend hours every week pulling line items out of vendor PDFs, searching across scattered folders for SOP answers, or manually categorizing support emails.',
           architecture:
-            'Migrated workloads onto Terraform-managed container clusters with PgBouncer connection pooling, read-replica isolation for reporting queries, and OpenTelemetry SLO alerting.',
-          stack: ['Terraform', 'AWS ECS', 'PostgreSQL Multi-AZ', 'Go', 'OpenTelemetry'],
+            'We build focused automation pipelines that parse incoming documents into structured fields, index your internal docs for instant cited answers, and route edge cases to a human review queue.',
           verification: [
-            '99.98% measured API uptime across the following two quarters',
-            '28% monthly AWS compute and RDS cost reduction via right-sizing',
-            'Deployment rollback time reduced from 45 minutes to 90 seconds',
+            'Clear accuracy checks and confidence thresholds before anything writes to live systems',
+            'Your documents stay private—never used to train public AI models',
+            'Easy pause or manual override controls built in from day one',
           ],
         },
       },
@@ -610,100 +646,101 @@ export const siteContent: SiteContent = {
   },
   engagement: {
     eyebrow: 'Engagement Models',
-    headline: 'Clear scope. Predictable cadence.',
+    headline: 'Start small. Scale when it makes sense.',
     subheadline:
-      'Start with a focused diagnostic or partner directly on delivery. No opaque retainers or bloated discovery retainers.',
+      'As a new studio, we earn trust through clear scope and fast execution—not bloated retainers. Pick the format that fits your current need.',
     models: [
       {
-        id: 'diagnostic-sprint',
-        name: 'Diagnostic Sprint',
-        cadence: '2 weeks · Fixed scope',
+        id: 'single-task',
+        name: 'Single Task or Audit',
+        cadence: 'One-off · 1 day to 2 weeks',
         summary:
-          'A sharp technical audit of your workflows, codebase, or cloud posture before committing to a larger build.',
-        bestFor: 'Teams evaluating AI feasibility, architecture bottlenecks, or build-vs-buy decisions.',
+          'A low-risk way to work together first—solve one specific IT problem, audit your setup, or fix a broken workflow.',
+        bestFor: 'First-time clients testing how we work, urgent IT fixes, or security & setup checkups.',
         deliverables: [
-          'System & workflow bottleneck audit',
-          'Target architecture blueprint & data contracts',
-          'Costed 90-day implementation roadmap',
-          'Executive readout with engineering leadership',
+          'Clear upfront quote before any work begins',
+          'Direct hands-on resolution or written audit roadmap',
+          'Zero ongoing obligation or retainer lock-in',
+          'Simple summary of everything changed or recommended',
         ],
-        ctaLabel: 'Book a Diagnostic Sprint',
-        interestValue: 'Diagnostic Sprint (2 weeks)',
+        ctaLabel: 'Start with a single task',
+        interestValue: 'One-Off IT Task or Audit',
       },
       {
-        id: 'dedicated-build',
-        name: 'Dedicated Build',
-        cadence: 'Project-based · 4–12 weeks',
+        id: 'project-build',
+        name: 'Dedicated Project',
+        cadence: 'Fixed scope · Milestone-based',
         summary:
-          'End-to-end engineering of a defined AI pipeline, internal application, or cloud modernization milestone.',
-        bestFor: 'Companies ready to ship a high-impact production system on a fixed milestone schedule.',
+          'End-to-end delivery for a new website, custom internal app, cloud migration, or AI automation workflow.',
+        bestFor: 'Businesses ready to ship a complete, well-documented technical project.',
         deliverables: [
-          'Weekly working builds in your staging environment',
-          'Automated test & AI accuracy evaluation suite',
-          'Production deployment in your cloud account',
-          'Full runbooks, docs, and team handover',
+          'Plain-English specification and milestone plan',
+          'Weekly working previews you can test yourself',
+          'Deployed cleanly inside your own cloud/hosting accounts',
+          'Full handover guide and post-launch support window',
         ],
-        ctaLabel: 'Scope a Dedicated Build',
-        interestValue: 'Dedicated Build (Project-based)',
+        ctaLabel: 'Scope a project',
+        interestValue: 'Websites, Portals & Custom Software',
       },
       {
-        id: 'embedded-partner',
-        name: 'Embedded Partner',
-        cadence: 'Monthly retainer',
+        id: 'on-call-partner',
+        name: 'On-Call IT Partner',
+        cadence: 'Monthly · Cancel anytime',
         summary:
-          'Senior systems and AI engineers working alongside your internal team to continuously ship, refine, and scale.',
-        bestFor: 'Growing organizations needing ongoing architecture stewardship and rapid iteration.',
+          'Your dedicated IT department and software/AI engineering partner for continuous support, updates, and improvements.',
+        bestFor: 'Teams that want one reliable technical partner without hiring full-time IT staff yet.',
         deliverables: [
-          'Dedicated senior engineering capacity each month',
-          'Continuous model evaluation & cost tuning',
-          'Architecture reviews & infrastructure reliability',
-          'Direct Slack / issue-tracker collaboration',
+          'Day-to-day IT support for your team and tools',
+          'Proactive security, backup, and hosting maintenance',
+          'Monthly hours for new automations or web updates',
+          'Direct email/chat access to the engineers who know your stack',
         ],
-        ctaLabel: 'Discuss Embedded Partnership',
-        interestValue: 'Embedded Partner (Monthly retainer)',
+        ctaLabel: 'Discuss ongoing support',
+        interestValue: 'On-Call IT Partner',
       },
     ],
   },
   contact: {
-    eyebrow: 'Start a Project',
-    headline: 'Tell us what needs to work better.',
+    eyebrow: 'Start a Conversation',
+    headline: 'Tell us what you need handled.',
     subheadline:
-      'Share a brief outline of your current system, operational bottleneck, or timeline. You will hear directly from a principal engineer.',
+      'Big build or a single stubborn IT problem—share a quick overview and an engineer will reply directly with honest options.',
+    guaranteeNote: 'Direct engineer reply · No sales pressure',
     interestOptions: [
-      'AI Workflow Integration',
-      'Custom Software & Web Engineering',
-      'Cloud, Data & Security',
-      'Technical Advisory & Audits',
-      'Diagnostic Sprint (2 weeks)',
-      'Dedicated Build (Project-based)',
-      'Embedded Partner (Monthly retainer)',
+      'Managed IT, Devices & Support',
+      'AI Workflows & Process Automation',
+      'Websites, Portals & Custom Software',
+      'Cloud, Cybersecurity & Technical Advisory',
+      'One-Off IT Task or Audit',
+      'On-Call IT Partner',
+      'General IT Request / Not Sure Yet',
     ],
   },
   footer: {
-    tagline: 'Practical AI, custom software, and resilient infrastructure.',
+    tagline: 'Any IT service, custom software, and practical AI—handled under one roof.',
     columns: [
       {
-        heading: 'Capabilities',
+        heading: 'Services',
         links: [
-          { label: 'AI Workflow Integration', href: '#capabilities' },
-          { label: 'Custom Software', href: '#capabilities' },
+          { label: 'Managed IT & Support', href: '#capabilities' },
+          { label: 'AI Workflows', href: '#capabilities' },
+          { label: 'Websites & Software', href: '#capabilities' },
           { label: 'Cloud & Security', href: '#capabilities' },
-          { label: 'Technical Audits', href: '#capabilities' },
         ],
       },
       {
-        heading: 'Company',
+        heading: 'Studio',
         links: [
-          { label: 'Operating Principles', href: '#manifesto' },
-          { label: 'How We Deliver', href: '#approach' },
-          { label: 'Selected Impact', href: '#work' },
-          { label: 'Engagement Models', href: '#pricing' },
+          { label: 'Why Work With Us', href: '#manifesto' },
+          { label: 'How We Work', href: '#approach' },
+          { label: 'Solution Blueprints', href: '#solutions' },
+          { label: 'Pricing Models', href: '#pricing' },
         ],
       },
       {
         heading: 'Connect',
         links: [
-          { label: 'Start a Project', href: '#contact' },
+          { label: 'Start a Request', href: '#contact' },
           { label: 'hello@vektorsystems.com', href: 'mailto:hello@vektorsystems.com' },
         ],
       },

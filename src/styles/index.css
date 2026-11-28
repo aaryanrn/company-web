@@ -3,10 +3,12 @@
 
 @layer base {
   html {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
-    color: var(--text-primary-light);
-    background-color: var(--surface-primary);
+    font-family: var(--font-sans);
+    color: var(--text-primary);
+    background-color: var(--bg-canvas);
     scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-height) + var(--space-2));
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -19,27 +21,64 @@
 
   body {
     margin: 0;
-    overflow-x: hidden;
+    overflow-x: clip;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
   }
 
-  /* Accessible keyboard focus ring using single action accent */
+  ::selection {
+    background-color: var(--accent-subtle);
+    color: var(--text-primary);
+  }
+
   :focus-visible {
-    outline: 2px solid var(--accent-primary);
+    outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
   }
 }
 
 .display-heading {
   font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.07;
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-display);
 }
 
 .prose-measure {
-  max-width: 62ch;
-  line-height: 1.5;
+  max-width: var(--measure-prose);
+  line-height: var(--leading-body);
 }
 
 .tabular-metric {
   font-variant-numeric: tabular-nums;
+}
+
+/* Lightweight frosted chrome strictly on sticky header */
+.spatial-nav {
+  background-color: color-mix(in srgb, var(--bg-card) 86%, transparent);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  box-shadow: var(--glass-specular);
+}
+
+/* GPU-friendly layered surfaces (no expensive nested backdrop-filter repaints) */
+.spatial-band {
+  background-color: var(--bg-surface);
+}
+
+.spatial-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-specular), var(--shadow-card);
+}
+
+.spatial-elevated {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--glass-specular);
+}
+
+.spatial-contrast {
+  background-color: var(--bg-contrast);
 }
