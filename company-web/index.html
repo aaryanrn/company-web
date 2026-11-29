@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      /* Apply the saved palette before first paint (no flash). Mirrors src/theme/palette.ts. */
+      (function () {
+        try {
+          var q = new URLSearchParams(location.search).get('palette');
+          var p = q || localStorage.getItem('vektor-palette') || 'porcelain';
+          if (p !== 'night') document.documentElement.setAttribute('data-palette', p);
+        } catch (e) { document.documentElement.setAttribute('data-palette', 'porcelain'); }
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#eef1f5" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Vektor Systems | IT, software and AI for small businesses</title>
+    <meta
+      name="description"
+      content="Your IT, software and AI, handled by senior engineers. We fix, build and look after the tech small businesses run on."
+    />
+    <link rel="canonical" href="https://vektorsystems.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Vektor Systems" />
+    <meta property="og:url" content="https://vektorsystems.com/" />
+    <meta property="og:title" content="Vektor Systems | Your IT, software and AI, handled by senior engineers" />
+    <meta
+      property="og:description"
+      content="Senior engineers who fix, build and look after the tech small businesses run on."
+    />
+    <meta property="og:image" content="https://vektorsystems.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A sphere of connected lines and nodes" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Vektor Systems | Your IT, software and AI, handled by senior engineers" />
+    <meta
+      name="twitter:description"
+      content="Senior engineers who fix, build and look after the tech small businesses run on."
+    />
+    <meta name="twitter:image" content="https://vektorsystems.com/og-image.png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

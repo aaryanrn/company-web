@@ -1,0 +1,154 @@
+/*
+ * Vektor Systems tokens, v4: "mission control at night".
+ * Built on the 5 techniques: dark premium mood, typography first (Clash Display + Satoshi),
+ * whitespace as the primary design rule, a focused hero, and a 60/30/10 colour system.
+ *
+ * 60%  --bg-canvas      near-black base (the dark of a control room after hours)
+ * 30%  --bg-surface/card graphite panels, nav, dividers (the bezel of a monitor)
+ * 10%  --accent         signal blue, ONLY for CTAs, active nav, hover, key data callouts
+ */
+:root {
+  color-scheme: dark;
+
+  /* 60: base */
+  --bg-canvas: #0a0a0b;
+  --bg-black: #0a0a0b;
+
+  /* 30: surfaces */
+  --bg-surface: #111113;
+  --bg-card: #141416;
+  --bg-elevated: #1c1c1f;
+  --bg-hover: #232327;
+  --scrim-bg: rgba(0, 0, 0, 0.7);
+
+  /* Contrast band (legacy name "bone"): a slightly lifted graphite band */
+  --bone: #111113;
+  --bone-text: #f4f4f5;
+  --bone-text-secondary: #a1a1aa;
+  --bone-rule: rgba(244, 244, 245, 0.08);
+
+  /* Text on #0a0a0b: primary 18:1, secondary 7.7:1, tertiary 5.6:1 */
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-tertiary: #8b8b94;
+  --text-inverse: #0a0a0b;
+  --ink: #f4f4f5;
+
+  /* Rules and borders */
+  --rule: rgba(244, 244, 245, 0.08);
+  --rule-strong: rgba(244, 244, 245, 0.16);
+  --border-subtle: rgba(244, 244, 245, 0.07);
+  --border-default: rgba(244, 244, 245, 0.12);
+  --border-strong: rgba(244, 244, 245, 0.22);
+
+  /* 10: accent. White on accent = 5.0:1. Accent as text on base = 5.3:1 */
+  --accent: #2f5fff;
+  --accent-hover: #4670ff;
+  --accent-press: #2550e6;
+  --accent-text: #6f8fff;
+  --on-accent: #ffffff;
+
+  --status-success: #4ade80;
+  --status-warn: #fbbf24;
+  --status-error: #f87171;
+  --focus-ring: #6f8fff;
+
+  /* Type: Clash Display for headings, Satoshi for everything else, Geist Mono for numbers */
+  --font-display: 'Clash Display', 'Satoshi', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Satoshi', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Layout: whitespace is the primary design rule */
+  --container: 1200px;
+  --header-height: 80px;
+  --section-pad: 160px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-color: 300ms;
+  --dur-layout: 500ms;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --section-pad: 112px;
+  }
+}
+
+/*
+ * Palette options for the owner to compare live (see PalettePicker).
+ * Each overrides the 60/30/10 roles only; every component reads tokens, so the whole site follows.
+ * Text contrast on each base: primary >= 12:1, secondary >= 6:1, tertiary >= 4.5:1; white on accent >= 5:1.
+ */
+html[data-palette] {
+  color-scheme: light;
+}
+html[data-palette='night'] {
+  color-scheme: dark;
+}
+
+/* 1. Porcelain + cobalt: cool light grey, crisp, techy */
+html[data-palette='porcelain'] {
+  --bg-canvas: #eef1f5; --bg-black: #eef1f5; --bg-surface: #f5f7fa; --bg-card: #f7f9fb; --bg-elevated: #e3e8ef; --bg-hover: #dae0e9;
+  --bone: #0f172a; --bone-text: #eef1f5; --bone-text-secondary: #a7b0c0; --bone-rule: rgba(238, 241, 245, 0.12);
+  --text-primary: #0f172a; --text-secondary: #475569; --text-tertiary: #5b6779; --text-inverse: #eef1f5; --ink: #0f172a;
+  --rule: rgba(15, 23, 42, 0.09); --rule-strong: rgba(15, 23, 42, 0.18);
+  --border-subtle: rgba(15, 23, 42, 0.07); --border-default: rgba(15, 23, 42, 0.12); --border-strong: rgba(15, 23, 42, 0.22);
+  --accent: #2b59ff; --accent-hover: #2149e0; --accent-press: #1a3cc0; --accent-text: #2149e0; --on-accent: #ffffff; --focus-ring: #2b59ff;
+  --status-success: #15803d; --status-warn: #a16207; --status-error: #b91c1c;
+}
+
+/* 2. Sand + terracotta: warm, human, editorial */
+html[data-palette='sand'] {
+  --bg-canvas: #efe7dc; --bg-black: #efe7dc; --bg-surface: #f4ede4; --bg-card: #f6f0e8; --bg-elevated: #e5dacb; --bg-hover: #dccfbd;
+  --bone: #2a211b; --bone-text: #f4ede4; --bone-text-secondary: #bcae9f; --bone-rule: rgba(244, 237, 228, 0.12);
+  --text-primary: #2a211b; --text-secondary: #5c4f44; --text-tertiary: #6e6155; --text-inverse: #f4ede4; --ink: #2a211b;
+  --rule: rgba(42, 33, 27, 0.1); --rule-strong: rgba(42, 33, 27, 0.2);
+  --border-subtle: rgba(42, 33, 27, 0.08); --border-default: rgba(42, 33, 27, 0.14); --border-strong: rgba(42, 33, 27, 0.24);
+  --accent: #b4502a; --accent-hover: #9c4423; --accent-press: #85391d; --accent-text: #9c4423; --on-accent: #ffffff; --focus-ring: #b4502a;
+  --status-success: #3f7a3a; --status-warn: #8a5a00; --status-error: #a3341f;
+}
+
+/* 3. Sage + forest: calm, natural, trustworthy */
+html[data-palette='sage'] {
+  --bg-canvas: #e2e8e0; --bg-black: #e2e8e0; --bg-surface: #e9eee7; --bg-card: #edf1eb; --bg-elevated: #d5ddd2; --bg-hover: #cad4c6;
+  --bone: #1c2a22; --bone-text: #e9eee7; --bone-text-secondary: #a8b7ac; --bone-rule: rgba(233, 238, 231, 0.12);
+  --text-primary: #1c2a22; --text-secondary: #46564b; --text-tertiary: #56665a; --text-inverse: #e9eee7; --ink: #1c2a22;
+  --rule: rgba(28, 42, 34, 0.1); --rule-strong: rgba(28, 42, 34, 0.2);
+  --border-subtle: rgba(28, 42, 34, 0.08); --border-default: rgba(28, 42, 34, 0.14); --border-strong: rgba(28, 42, 34, 0.24);
+  --accent: #2f6b4f; --accent-hover: #285c44; --accent-press: #214d39; --accent-text: #285c44; --on-accent: #ffffff; --focus-ring: #2f6b4f;
+  --status-success: #2f6b4f; --status-warn: #8a5a00; --status-error: #a3341f;
+}
+
+/* 4. Lavender + indigo: soft, modern, a bit of personality */
+html[data-palette='lavender'] {
+  --bg-canvas: #ebe8f4; --bg-black: #ebe8f4; --bg-surface: #f1eef8; --bg-card: #f3f1f9; --bg-elevated: #dfdaee; --bg-hover: #d4cee7;
+  --bone: #1d1a33; --bone-text: #f1eef8; --bone-text-secondary: #b1abcb; --bone-rule: rgba(241, 238, 248, 0.12);
+  --text-primary: #1d1a33; --text-secondary: #4a4566; --text-tertiary: #5d5880; --text-inverse: #f1eef8; --ink: #1d1a33;
+  --rule: rgba(29, 26, 51, 0.09); --rule-strong: rgba(29, 26, 51, 0.18);
+  --border-subtle: rgba(29, 26, 51, 0.07); --border-default: rgba(29, 26, 51, 0.12); --border-strong: rgba(29, 26, 51, 0.22);
+  --accent: #5146e0; --accent-hover: #4339c4; --accent-press: #382fa8; --accent-text: #4339c4; --on-accent: #ffffff; --focus-ring: #5146e0;
+  --status-success: #15803d; --status-warn: #a16207; --status-error: #b91c1c;
+}
+
+/* 5. Sky + navy: airy, clean, very trustworthy */
+html[data-palette='sky'] {
+  --bg-canvas: #e3edf5; --bg-black: #e3edf5; --bg-surface: #eaf2f8; --bg-card: #eef5fa; --bg-elevated: #d5e3ee; --bg-hover: #c9dae8;
+  --bone: #0b2239; --bone-text: #eaf2f8; --bone-text-secondary: #a3b6c8; --bone-rule: rgba(234, 242, 248, 0.12);
+  --text-primary: #0b2239; --text-secondary: #3d5468; --text-tertiary: #4f6878; --text-inverse: #eaf2f8; --ink: #0b2239;
+  --rule: rgba(11, 34, 57, 0.09); --rule-strong: rgba(11, 34, 57, 0.18);
+  --border-subtle: rgba(11, 34, 57, 0.07); --border-default: rgba(11, 34, 57, 0.12); --border-strong: rgba(11, 34, 57, 0.22);
+  --accent: #0b5fd6; --accent-hover: #0a52b8; --accent-press: #08459c; --accent-text: #0a52b8; --on-accent: #ffffff; --focus-ring: #0b5fd6;
+  --status-success: #15803d; --status-warn: #a16207; --status-error: #b91c1c;
+}
+
+/* 6. Blush + plum: warm, distinctive, boutique */
+html[data-palette='blush'] {
+  --bg-canvas: #f3e7e4; --bg-black: #f3e7e4; --bg-surface: #f7eeeb; --bg-card: #f8f0ed; --bg-elevated: #e9d9d5; --bg-hover: #e0ccc7;
+  --bone: #2b1a1f; --bone-text: #f7eeeb; --bone-text-secondary: #c4adb2; --bone-rule: rgba(247, 238, 235, 0.12);
+  --text-primary: #2b1a1f; --text-secondary: #5e464c; --text-tertiary: #735a60; --text-inverse: #f7eeeb; --ink: #2b1a1f;
+  --rule: rgba(43, 26, 31, 0.09); --rule-strong: rgba(43, 26, 31, 0.18);
+  --border-subtle: rgba(43, 26, 31, 0.07); --border-default: rgba(43, 26, 31, 0.12); --border-strong: rgba(43, 26, 31, 0.22);
+  --accent: #9a3a5c; --accent-hover: #84314e; --accent-press: #6f2942; --accent-text: #84314e; --on-accent: #ffffff; --focus-ring: #9a3a5c;
+  --status-success: #3f7a3a; --status-warn: #8a5a00; --status-error: #a3341f;
+}

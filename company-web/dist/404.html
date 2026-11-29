@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      /* Apply the saved palette before first paint (no flash). Mirrors src/theme/palette.ts. */
+      (function () {
+        try {
+          var q = new URLSearchParams(location.search).get('palette');
+          var p = q || localStorage.getItem('vektor-palette') || 'porcelain';
+          if (p !== 'night') document.documentElement.setAttribute('data-palette', p);
+        } catch (e) { document.documentElement.setAttribute('data-palette', 'porcelain'); }
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Page not found · Vektor Systems</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>
+      :root { --bg: var(--bg-canvas); --surface: var(--bg-card); --text: var(--text-primary); --text-2: var(--text-secondary); --text-3: var(--text-tertiary); --border: var(--border-default); --focus: var(--focus-ring); --ease: var(--ease-out); }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; background: var(--bg); color: var(--text); font-family: "Satoshi", ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+      a { color: inherit; }
+      ::selection { background: var(--accent); color: var(--on-accent); }
+      :focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: 4px; }
+      .wrap { max-width: 1200px; margin: 0 auto; padding: 24px 20px 80px; }
+      @media (min-width: 640px) { .wrap { padding: 24px 32px 96px; } }
+      .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 56px; }
+      .brand { font-family: "Clash Display", "Satoshi", sans-serif; font-size: 1.125rem; line-height: 1.75rem; font-weight: 600; text-decoration: none; letter-spacing: -0.02em; }
+      main { max-width: 720px; margin-left: auto; margin-right: auto; }
+      .mono { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; color: var(--text-3); margin: 0; }
+      main > .rule { display: none; }
+      .rule { display: block; height: 1px; background: var(--rule); margin: 0; border: 0; }
+      .grid { display: block; }
+      .grid > .label { margin-bottom: 16px; }
+      h1 { font-family: "Clash Display", "Satoshi", sans-serif; font-size: 2.25rem; line-height: 2.5rem; font-weight: 600; letter-spacing: -0.03em; margin: 0; text-wrap: balance; }
+      @media (min-width: 768px) { h1 { font-size: 3rem; line-height: 1; letter-spacing: -0.035em; } }
+      h2 { font-family: "Clash Display", "Satoshi", sans-serif; font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; letter-spacing: -0.01em; margin: 56px 0 8px; }
+      p, li { font-size: 1rem; line-height: 1.625rem; color: var(--text-2); text-wrap: pretty; }
+      .lead { font-size: 1.125rem; line-height: 1.75rem; margin-top: 24px; }
+      .note { border: 1px solid var(--border); background: var(--surface); border-radius: 16px; padding: 20px; margin-top: 40px; }
+      .note p { margin: 0; color: var(--text); }
+      .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 20px; border-radius: 9999px; background: var(--accent); color: var(--on-accent); font-size: 1rem; line-height: 1.5rem; font-weight: 700; text-decoration: none; transition: background-color 300ms var(--ease), transform 500ms var(--ease); }
+      .btn:hover { background: var(--accent-hover); }
+      .btn:active { transform: scale(0.98); }
+      .back { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; color: var(--text-2); text-decoration: none; transition: color 300ms var(--ease); display: inline-flex; align-items: center; min-height: 44px; }
+      .back:hover { color: var(--text); }
+      footer { margin-top: 120px; }
+      footer p { font-size: 0.75rem; line-height: 1rem; color: var(--text-3); padding-top: 24px; margin: 0; }
+      footer a { text-decoration: none; transition: color 300ms var(--ease); }
+      footer a:hover { color: var(--text); }
+      @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    </style>
+    <script type="module" crossorigin src="/assets/palette-C3FjMP7B.js"></script>
+    <script type="module" crossorigin src="/assets/static-page-DJP1vqX_.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/static-page-BmFHneqr.css">
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <a class="brand" href="/">Vektor Systems</a>
+        <a class="back" href="/">Back to home</a>
+      </header>
+      <main id="main" style="margin-top: 96px">
+        <span class="rule"></span>
+        <div class="grid">
+          <p class="mono label">(404) Not found</p>
+          <div class="body">
+            <h1>This page is not here. The rest of the site is.</h1>
+            <p class="lead">The link may be old, or the address may have a typo. Head back home, or email us if you were looking for something specific.</p>
+            <p style="margin-top: 32px"><a class="btn" href="/">Back to the home page</a></p>
+          </div>
+        </div>
+      </main>
+      <footer>
+        <span class="rule"></span>
+        <p>© 2026 Vektor Systems · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="mailto:hello@vektorsystems.com">hello@vektorsystems.com</a></p>
+      </footer>
+    </div>
+  </body>
+</html>
